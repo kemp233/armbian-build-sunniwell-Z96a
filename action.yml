@@ -175,6 +175,12 @@ runs:
         [[ -d custom/config/sources ]] && rsync -av custom/config/sources/. build/config/sources/
         # copy custom patches
         [[ -d custom/patch ]] && rsync -av custom/patch/. build/patch/
+        # The upstream kernel fork already contains these fixes. The framework
+        # still ships legacy copies, so remove them after rsync to avoid
+        # re-applying patches against an already patched kernel tree.
+        for stale in z96a-rk817.patch z96a_cec_deadlock.patch; do
+          rm -fv "build/patch/kernel/rockchip-rk3568-z96a/legacy/$stale"
+        done
         # copy custom blobs (board-specific TPL/BL31 etc.) to build/packages so
         # family hooks like pre_config_uboot_target__z96a_install_ddr_and_fix_map
         # can find them at ${SRC}/packages/blobs/...
