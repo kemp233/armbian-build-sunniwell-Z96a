@@ -251,7 +251,11 @@ runs:
       with:
         tag: "${{ env.ARMBIAN_VERSION }}"
         name: "${{ inputs.armbian_release_tittle }}"
-        artifacts: "${{ inputs.armbian_artifacts }}*"
+        artifacts: |
+          ${{ inputs.armbian_artifacts }}*
+          build/output/packages-hashed/**/*.tar
+          build/output/packages-hashed/**/*.deb
+          build/output/debs/**/*.deb
         allowUpdates: true
         removeArtifacts: false
         replacesArtifacts: true
