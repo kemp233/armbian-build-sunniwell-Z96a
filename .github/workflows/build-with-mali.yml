@@ -57,8 +57,8 @@ jobs:
       - name: Checkout libmali-rockchip
         uses: actions/checkout@v4
         with:
-          repository: kemp233/libmali-rockchip
-          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: tsukumijima/libmali-rockchip
+          ref: ec78b74adc038f97cf173f4061fe3856efc0dc74
           path: libmali-rockchip
 
       - name: Configure apt sources for cross-compilation (amd64 host + arm64 target)
